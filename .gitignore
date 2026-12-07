@@ -1,0 +1,10 @@
+# Local notes (not part of the repository)
+Project.md
+SetUp.txt
+
+# Temporary editor / system files
+*.bak
+*~
+Thumbs.db
+desktop.ini
+.vscode/
