@@ -209,3 +209,37 @@ test(every_criterion_is_explained) :-
                       R + D =:= NumCriteria + 1 )) )).
 
 :- end_tests(explanation).
+
+
+% =====================================================================
+%  5. Search tree (search_tree.pl)
+% =====================================================================
+:- begin_tests(search_tree).
+
+test(one_branch_per_language) :-
+    set_profile(games, no, easy, yes, any),
+    search_tree(Branches),
+    findall(L, language(L), Languages),
+    findall(L, member(branch(L, _, _), Branches), Tried),
+    Tried == Languages.
+
+test(branch_stops_at_first_failing_criterion, [nondet, true(Steps == [goal-pass, experience-fail])]) :-
+    set_profile(games, no, easy, yes, any),
+    search_tree(Branches),
+    member(branch(cpp, S, fail), Branches),
+    findall(C-O, member(step(C, O, _), S), Steps).
+
+% For every possible profile, the successful branches of the tree are
+% exactly the languages that recommend/1 finds.
+test(success_branches_are_the_recommendations) :-
+    forall(( member(G, [web, games, data, mobile, systems, desktop]),
+             member(E, [yes, no]),
+             member(P, [easy, powerful]),
+             member(J, [yes, no]),
+             member(T, [static, dynamic, any]) ),
+           ( set_profile(G, E, P, J, T),
+             search_tree(Branches),
+             findall(L, member(branch(L, _, success), Branches), Successes),
+             recommendations(Successes) )).
+
+:- end_tests(search_tree).
