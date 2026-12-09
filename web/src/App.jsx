@@ -8,9 +8,10 @@ import IntroScreen from './components/screens/IntroScreen.jsx'
 import QuizScreen from './components/screens/QuizScreen.jsx'
 import ResultsScreen from './components/screens/ResultsScreen.jsx'
 import ErrorScreen from './components/screens/ErrorScreen.jsx'
+import SearchTreeScreen from './components/screens/SearchTreeScreen.jsx'
 
 // The page goes through these screens:
-//   loading -> intro -> quiz -> thinking -> results
+//   loading -> intro -> quiz -> thinking -> results <-> tree
 // and 'error' if the Prolog server cannot be reached.
 // App only decides which screen is shown and talks to the API;
 // every screen lives in components/screens.
@@ -25,6 +26,11 @@ export default function App() {
   useEffect(() => {
     loadQuestions()
   }, [])
+
+  // Every new screen starts at the top of the page.
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [screen])
 
   function loadQuestions() {
     setScreen('loading')
@@ -88,7 +94,12 @@ export default function App() {
             questions={questions}
             answers={answers}
             onRestart={restart}
+            onShowTree={() => setScreen('tree')}
           />
+        )}
+
+        {screen === 'tree' && (
+          <SearchTreeScreen tree={result.tree} onBack={() => setScreen('results')} />
         )}
 
         {screen === 'error' && <ErrorScreen message={error} onRetry={loadQuestions} />}

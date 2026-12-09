@@ -5,7 +5,7 @@ import RankItem from '../results/RankItem.jsx'
 
 // Shows what Prolog concluded: the verdict and the full ranking, where
 // each language can be opened to see why it was (or was not) chosen.
-export default function ResultsScreen({ result, questions, answers, onRestart }) {
+export default function ResultsScreen({ result, questions, answers, onRestart, onShowTree }) {
   const { perfect, ranking } = result
 
   // The recommended languages: the perfect matches, or the closest one
@@ -52,6 +52,9 @@ export default function ResultsScreen({ result, questions, answers, onRestart })
       </section>
 
       <div className="results-footer">
+        <button type="button" className="btn btn-secondary btn-large" onClick={onShowTree}>
+          See how Prolog reasoned →
+        </button>
         <button type="button" className="btn btn-primary btn-large" onClick={onRestart}>
           New consultation ↻
         </button>
