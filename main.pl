@@ -11,6 +11,7 @@
 :- consult(rules).
 :- consult(scoring).
 :- consult(explanation).
+:- consult(questions).
 :- consult(interface).
 
 

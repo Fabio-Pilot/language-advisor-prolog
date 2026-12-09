@@ -1,34 +1,13 @@
 % =====================================================================
 %  interface.pl
-%  Console interface: the questions, reading the user's input and
-%  validating it.
+%  Console interface: reading the user's input and validating it.
 % =====================================================================
 
 :- use_module(library(readutil)).   % provides read_line_to_codes/2
 
 
-% ---------------------------------------------------------------------
-%  question(Id, Text, Options)
-%  The questions are FACTS too. To add a new question we only add a
-%  fact here (and a matches/2 rule in rules.pl): the code that asks
-%  them does not change.
-%  The order of the facts is the order in which they are asked.
-% ---------------------------------------------------------------------
-question(goal,
-         'What would you like to build?',
-         [web, games, data, mobile, systems, desktop]).
-question(experience,
-         'Do you have programming experience?',
-         [yes, no]).
-question(preference,
-         'Do you prefer something easy to learn or something more powerful?',
-         [easy, powerful]).
-question(jobs,
-         'Is finding a job quickly important for you?',
-         [yes, no]).
-question(typing,
-         'Do you prefer strict types (static), flexible types (dynamic) or do you not mind (any)?',
-         [static, dynamic, any]).
+% The questions themselves (question/3) are facts in questions.pl,
+% shared with the web interface.
 
 
 % ---------------------------------------------------------------------
