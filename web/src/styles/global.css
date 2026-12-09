@@ -912,6 +912,207 @@ code {
   margin-top: 4px;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Search Tree Screen
+   -------------------------------------------------------------------------- */
+
+.tree-card {
+  padding: 26px 24px;
+  animation: fadeSlideIn 220ms ease;
+}
+
+.tree-title {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.4rem, 3.4vw, 1.9rem);
+}
+
+.tree-subtitle {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  max-width: 64ch;
+}
+
+.tree-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.tree-stat {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.tree-stat--success {
+  color: var(--green);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.tree-stat--fail {
+  color: var(--red);
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+.tree-root {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid var(--border-strong);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* The trunk: a vertical line from the root down to the last branch */
+.tree-branches {
+  list-style: none;
+  margin: 0 0 0 18px;
+  padding: 0;
+}
+
+.tree-branch {
+  position: relative;
+  padding: 14px 0 0 26px;
+  animation: branchAppear 260ms ease both;
+}
+
+/* vertical part of the connector */
+.tree-branch::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--border-strong);
+}
+
+/* the last branch only draws the trunk down to its own line */
+.tree-branch:last-child::before {
+  bottom: auto;
+  height: 28px;
+}
+
+/* horizontal part of the connector */
+.tree-branch::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 28px;
+  width: 18px;
+  border-top: 1px solid var(--border-strong);
+}
+
+/* Branches appear one after another, in the order Prolog tried them */
+@keyframes branchAppear {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.branch-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.branch-binding {
+  min-width: 128px;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.branch-binding strong {
+  color: var(--text-primary);
+}
+
+.branch-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 6px;
+}
+
+.branch-step-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.step-link {
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.step,
+.branch-end {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.step {
+  cursor: help;
+}
+
+.step--pass {
+  background: var(--bg-surface-elevated);
+  color: var(--accent-blue);
+}
+
+.step--fail {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: var(--red);
+}
+
+.branch-end--success {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.branch-end--fail {
+  color: var(--text-muted);
+  border-style: dashed;
+}
+
+.branch-note {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.tree-branch--success .branch-note {
+  color: var(--green);
+}
+
+.tree-footer {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 /* --------------------------------------------------------------------------
@@ -950,6 +1151,24 @@ code {
   .keyboard-hint {
     display: none;
   }
+
+  .tree-card {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .tree-branches {
+    margin-left: 8px;
+  }
+
+  .tree-branch {
+    padding-left: 20px;
+  }
+
+  .branch-binding {
+    min-width: 0;
+    width: 100%;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -958,6 +1177,8 @@ code {
 
 @media (prefers-reduced-motion: reduce) {
   .code-symbol,
+  .tree-card,
+  .tree-branch,
   .cursor,
   .terminal-spinner,
   .question-stage,
