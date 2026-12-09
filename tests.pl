@@ -67,6 +67,10 @@ test(every_used_area_is_a_valid_option) :-
     question(goal, _, Areas),
     forall(used_for(_, Area), member(Area, Areas)).
 
+test(every_option_has_a_label) :-
+    forall(( question(Q, _, Options), member(O, Options) ),
+           option_label(Q, O, _)).
+
 test(every_criterion_has_a_question_and_a_weight) :-
     criteria(Criteria),
     forall(member(C, Criteria), ( question(C, _, _), weight(C, _) )).
