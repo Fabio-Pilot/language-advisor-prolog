@@ -16,6 +16,7 @@
 weight(goal,       4).
 weight(experience, 3).
 weight(preference, 2).
+weight(jobs,       2).
 weight(typing,     1).
 
 

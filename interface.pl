@@ -16,13 +16,16 @@
 % ---------------------------------------------------------------------
 question(goal,
          'What would you like to build?',
-         [web, games, data, mobile, systems]).
+         [web, games, data, mobile, systems, desktop]).
 question(experience,
          'Do you have programming experience?',
          [yes, no]).
 question(preference,
          'Do you prefer something easy to learn or something more powerful?',
          [easy, powerful]).
+question(jobs,
+         'Is finding a job quickly important for you?',
+         [yes, no]).
 question(typing,
          'Do you prefer strict types (static), flexible types (dynamic) or do you not mind (any)?',
          [static, dynamic, any]).

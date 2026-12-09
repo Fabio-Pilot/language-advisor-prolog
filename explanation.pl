@@ -61,6 +61,14 @@ reason_text(Language, preference, Text) :-
     level_label(Level, Label),
     format(atom(Text), 'You prefer ~w, and ~w is exactly that.', [Label, Name]).
 
+reason_text(_, jobs, 'Finding a job quickly is not a priority for you, so job demand does not limit the choice.') :-
+    answer(jobs, no).
+
+reason_text(Language, jobs, Text) :-
+    answer(jobs, yes),
+    display_name(Language, Name),
+    format(atom(Text), 'You want to find a job quickly, and ~w is in high demand.', [Name]).
+
 reason_text(_, typing, 'You do not mind the type system, so it does not limit the choice.') :-
     answer(typing, any).
 
@@ -80,6 +88,7 @@ area_label(games,   'video games').
 area_label(data,    'data science and AI').
 area_label(mobile,  'mobile apps').
 area_label(systems, 'systems software').
+area_label(desktop, 'desktop applications').
 
 level_label(easy,     'a language that is easy to learn').
 level_label(powerful, 'a powerful language').
@@ -110,8 +119,8 @@ drawbacks(Language, Drawbacks) :-
 % ---------------------------------------------------------------------
 %  drawback_text(Language, Criterion, Text)
 %  The sentence that describes why Language fails Criterion.
-%  (With experience = yes every language matches, so that case never
-%  needs a sentence.)
+%  (With experience = yes or jobs = no every language matches, so those
+%  cases never need a sentence.)
 % ---------------------------------------------------------------------
 drawback_text(Language, goal, Text) :-
     answer(goal, Area),
@@ -131,6 +140,11 @@ drawback_text(Language, preference, Text) :-
     level_label(Wanted, WantedLabel),
     level_label(Actual, ActualLabel),
     format(atom(Text), 'You prefer ~w, but ~w is ~w.', [WantedLabel, Name, ActualLabel]).
+
+drawback_text(Language, jobs, Text) :-
+    answer(jobs, yes),
+    display_name(Language, Name),
+    format(atom(Text), 'You want to find a job quickly, but ~w has fewer job offers.', [Name]).
 
 drawback_text(Language, typing, Text) :-
     answer(typing, Wanted),

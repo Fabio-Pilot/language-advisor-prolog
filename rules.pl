@@ -17,9 +17,10 @@
 %  while the program runs (and that it exists even when it has no facts).
 %
 %  Questions and their possible values:
-%    goal       -> web | games | data | mobile | systems
+%    goal       -> web | games | data | mobile | systems | desktop
 %    experience -> yes | no
 %    preference -> easy | powerful
+%    jobs       -> yes | no
 %    typing     -> static | dynamic | any
 % ---------------------------------------------------------------------
 :- dynamic answer/2.
@@ -29,7 +30,7 @@
 %  criteria(List)
 %  The criteria a language must satisfy, one per question.
 % ---------------------------------------------------------------------
-criteria([goal, experience, preference, typing]).
+criteria([goal, experience, preference, jobs, typing]).
 
 
 % ---------------------------------------------------------------------
@@ -54,6 +55,15 @@ matches(Language, experience) :-
 matches(Language, preference) :- 
     answer(preference, Level),
     difficulty(Language, Level).
+
+% If finding a job quickly is not important, every language matches...
+matches(_, jobs) :-
+    answer(jobs, no).
+
+% ...otherwise the language must be in high demand.
+matches(Language, jobs) :-
+    answer(jobs, yes),
+    high_demand(Language).
 
 % If the user does not care about typing, every language matches...
 matches(_, typing) :-
