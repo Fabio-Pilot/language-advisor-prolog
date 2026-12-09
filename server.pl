@@ -26,6 +26,7 @@
 :- consult(rules).
 :- consult(scoring).
 :- consult(explanation).
+:- consult(search_tree).
 :- consult(questions).
 
 
@@ -116,14 +117,14 @@ valid_answers(Answers) :-
 %    1. forget the previous answers (retractall),
 %    2. store the new ones as facts (assert),
 %    3. reason with the same rules: recommendations, ranking,
-%       explanation and drawbacks.
+%       explanation, drawbacks and the search tree.
 %
 %  The server answers several requests at the same time (threads), but
 %  answer/2 is shared by all of them. with_mutex/2 (in the handler)
 %  lets only one request at a time run advise/2, so two users never
 %  mix their answers.
 % ---------------------------------------------------------------------
-advise(Answers, json([perfect=Perfect, ranking=Items])) :-
+advise(Answers, json([perfect=Perfect, ranking=Items, tree=Tree])) :-
     retractall(answer(_, _)),
     forall(member(Id = Value, Answers),
            assert(answer(Id, Value))),
@@ -132,7 +133,12 @@ advise(Answers, json([perfect=Perfect, ranking=Items])) :-
     findall(Item,
             ( member(Percent-Language, Ranking),
               language_json(Language, Percent, Item) ),
-            Items).
+            Items),
+    search_tree(Branches),
+    findall(BranchJson,
+            ( member(Branch, Branches),
+              branch_json(Branch, BranchJson) ),
+            Tree).
 
 
 % ---------------------------------------------------------------------
@@ -145,6 +151,21 @@ language_json(Language, Percent,
     display_name(Language, Name),
     explanation(Language, Reasons),
     drawbacks(Language, Drawbacks).
+
+
+% ---------------------------------------------------------------------
+%  branch_json(Branch, Json)
+%  One branch of the search tree, e.g. for C++:
+%    {"id": "cpp", "name": "C++", "result": "fail",
+%     "steps": [{"criterion": "goal", "outcome": "pass", "text": ...},
+%               {"criterion": "experience", "outcome": "fail", ...}]}
+% ---------------------------------------------------------------------
+branch_json(branch(Language, Steps, Result),
+            json([id=Language, name=Name, result=Result, steps=StepsJson])) :-
+    display_name(Language, Name),
+    findall(json([criterion=Criterion, outcome=Outcome, text=Text]),
+            member(step(Criterion, Outcome, Text), Steps),
+            StepsJson).
 
 
 % =====================================================================
