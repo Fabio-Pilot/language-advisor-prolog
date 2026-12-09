@@ -10,6 +10,7 @@
 :- consult(knowledge_base).
 :- consult(rules).
 :- consult(interface).
+:- consult(explanation).
 
 
 % ---------------------------------------------------------------------
@@ -28,13 +29,15 @@ start :-
 %    1. forget the answers of the previous consultation (retractall),
 %    2. ask the questions,
 %    3. show the recommendation,
-%    4. offer to start again.
+%    4. offer to explain it,
+%    5. offer to start again.
 % ---------------------------------------------------------------------
 consultation :-
     retractall(answer(_, _)),
     ask_all,
     recommendations(Languages),
     show_result(Languages),
+    offer_explanation(Languages),
     read_option('Do you want to start a new consultation?', [yes, no], Again),
     continue(Again).
 
@@ -77,3 +80,39 @@ show_names([Language | Rest]) :-
     display_name(Language, Name),
     format('    - ~w~n', [Name]),
     show_names(Rest).
+
+
+% ---------------------------------------------------------------------
+%  offer_explanation(Languages)
+%  If there is nothing to explain (empty list) it does nothing.
+%  Otherwise it asks the user and explains each language if they want.
+% ---------------------------------------------------------------------
+offer_explanation([]).
+offer_explanation([First | Rest]) :-
+    read_option('Do you want to know why?', [yes, no], Wants),
+    explain_if(Wants, [First | Rest]).
+
+% One clause per answer, chosen by unification (like continue/1).
+explain_if(no, _).
+explain_if(yes, Languages) :-
+    show_explanations(Languages).
+
+
+% ---------------------------------------------------------------------
+%  show_explanations(Languages)
+%  Prints the reasons for every language in the list (recursion).
+% ---------------------------------------------------------------------
+show_explanations([]).
+show_explanations([Language | Rest]) :-
+    display_name(Language, Name),
+    explanation(Language, Reasons),
+    nl,
+    format('Why ~w?~n', [Name]),
+    show_reasons(Reasons),
+    show_explanations(Rest).
+
+% Prints one reason per line, as a bullet list (recursion).
+show_reasons([]).
+show_reasons([Reason | Rest]) :-
+    format('    - ~w~n', [Reason]),
+    show_reasons(Rest).
