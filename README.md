@@ -6,9 +6,9 @@
 
 ![SWI-Prolog](https://img.shields.io/badge/SWI--Prolog-5.10-0284c7)
 ![React](https://img.shields.io/badge/React-19-38bdf8)
-![Tests](https://img.shields.io/badge/tests-36%20passing-34d399)
+![Tests](https://img.shields.io/badge/tests-passing-34d399)
 
-**[Probar en línea](https://fabio-pilot.github.io/language-advisor-prolog/)**
+<https://fabio-pilot.github.io/language-advisor-prolog/>
 
 </div>
 
@@ -28,7 +28,7 @@ Toda la lógica está escrita en **Prolog**: los lenguajes son hechos, la recome
 - **Árbol de búsqueda**: muestra el recorrido real de Prolog al resolver `?- recommend(X).`
 - **Dos interfaces, una sola lógica**: consola de SWI-Prolog y página web en React.
 - **Versión en línea sin servidor**: en la página publicada, SWI-Prolog se ejecuta dentro del navegador (WebAssembly) con los mismos archivos `.pl`.
-- **36 tests automáticos** con `plunit`.
+- **Tests automáticos** con `plunit`.
 
 ## Instalación y uso
 
