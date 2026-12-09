@@ -83,3 +83,57 @@ area_label(systems, 'systems software').
 
 level_label(easy,     'a language that is easy to learn').
 level_label(powerful, 'a powerful language').
+
+
+% =====================================================================
+%  "Why not?": the criteria a language does NOT satisfy.
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  drawbacks(Language, Drawbacks)
+%  Drawbacks is the list of sentences for every criterion that
+%  Language does NOT match. An empty list means a perfect match.
+%
+%  \+ Goal is NEGATION AS FAILURE: it succeeds when Goal cannot be
+%  proved. Language and Criterion already have a value when \+ is
+%  reached, which is the safe way to use it.
+% ---------------------------------------------------------------------
+drawbacks(Language, Drawbacks) :-
+    criteria(Criteria),
+    findall(Text,
+            ( member(Criterion, Criteria),
+              \+ matches(Language, Criterion),
+              drawback_text(Language, Criterion, Text) ),
+            Drawbacks).
+
+
+% ---------------------------------------------------------------------
+%  drawback_text(Language, Criterion, Text)
+%  The sentence that describes why Language fails Criterion.
+%  (With experience = yes every language matches, so that case never
+%  needs a sentence.)
+% ---------------------------------------------------------------------
+drawback_text(Language, goal, Text) :-
+    answer(goal, Area),
+    display_name(Language, Name),
+    area_label(Area, Label),
+    format(atom(Text), 'You want to build ~w, but ~w is not commonly used for that.', [Label, Name]).
+
+drawback_text(Language, experience, Text) :-
+    answer(experience, no),
+    display_name(Language, Name),
+    format(atom(Text), 'You are new to programming, and ~w is not beginner-friendly.', [Name]).
+
+drawback_text(Language, preference, Text) :-
+    answer(preference, Wanted),
+    difficulty(Language, Actual),
+    display_name(Language, Name),
+    level_label(Wanted, WantedLabel),
+    level_label(Actual, ActualLabel),
+    format(atom(Text), 'You prefer ~w, but ~w is ~w.', [WantedLabel, Name, ActualLabel]).
+
+drawback_text(Language, typing, Text) :-
+    answer(typing, Wanted),
+    typing(Language, Actual),
+    display_name(Language, Name),
+    format(atom(Text), 'You prefer ~w typing, but ~w uses ~w typing.', [Wanted, Name, Actual]).

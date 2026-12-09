@@ -1,10 +1,6 @@
 % =====================================================================
 %  knowledge_base.pl
 %  Knowledge base: FACTS about programming languages.
-%
-%  A fact is something we declare to be true, with no conditions.
-%  The rest of the program never "computes" this information: it only
-%  asks questions about it, and Prolog finds the answers.
 % =====================================================================
 
 
