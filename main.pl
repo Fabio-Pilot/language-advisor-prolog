@@ -11,6 +11,7 @@
 :- consult(rules).
 :- consult(scoring).
 :- consult(explanation).
+:- consult(search_tree).
 :- consult(questions).
 :- consult(interface).
 
@@ -34,7 +35,8 @@ start :-
 %    4. give the verdict (perfect matches, or the closest language),
 %    5. offer to explain it ("why?"),
 %    6. offer to explain other languages ("why not?"),
-%    7. offer to start again.
+%    7. offer to show the search tree Prolog explored,
+%    8. offer to start again.
 % ---------------------------------------------------------------------
 consultation :-
     retractall(answer(_, _)),
@@ -46,6 +48,7 @@ consultation :-
     chosen(Perfect, Ranking, Chosen),
     offer_explanation(Chosen),
     offer_why_not,
+    offer_search_tree,
     read_option('Do you want to start a new consultation?', [yes, no], Again),
     continue(Again).
 
@@ -199,3 +202,54 @@ why_not_lines(Name, _, []) :-
 why_not_lines(Name, Percent, [First | Rest]) :-
     format('Why not ~w? (~w% compatible)~n', [Name, Percent]),
     show_reasons([First | Rest]).
+
+
+% ---------------------------------------------------------------------
+%  offer_search_tree
+%  Asks the user and, if they want, prints the search tree.
+% ---------------------------------------------------------------------
+offer_search_tree :-
+    read_option('Do you want to see how Prolog searched?', [yes, no], Wants),
+    search_tree_if(Wants).
+
+search_tree_if(no).
+search_tree_if(yes) :-
+    show_search_tree.
+
+
+% ---------------------------------------------------------------------
+%  show_search_tree
+%  Prints the search tree of ?- recommend(X): one branch per candidate,
+%  in the order Prolog tried them, with the criteria it checked.
+%  It can also be called directly:  ?- show_search_tree.
+% ---------------------------------------------------------------------
+show_search_tree :-
+    search_tree(Branches),
+    nl,
+    write('?- recommend(X).'), nl,
+    show_branches(Branches).
+
+% One line per branch (recursion over the list).
+show_branches([]).
+show_branches([branch(Language, Steps, Result) | Rest]) :-
+    display_name(Language, Name),
+    format('  |-- X = ~w~t~22|', [Name]),
+    show_steps(Steps),
+    show_branch_end(Result),
+    show_branches(Rest).
+
+% The criteria of a branch, e.g.  goal -> experience(fails)
+show_steps([]).
+show_steps([step(Criterion, Outcome, _) | Rest]) :-
+    show_step(Criterion, Outcome),
+    show_steps(Rest).
+
+show_step(Criterion, pass) :-
+    format('~w -> ', [Criterion]).
+show_step(Criterion, fail) :-
+    format('~w FAILS -> ', [Criterion]).
+
+show_branch_end(success) :-
+    write('SUCCESS'), nl.
+show_branch_end(fail) :-
+    write('backtrack'), nl.
