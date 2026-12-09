@@ -46,11 +46,13 @@ matches(Language, goal) :-
 matches(_, experience) :- answer(experience, yes).
 
 % ...but a user without experience needs a beginner-friendly one.
-matches(Language, experience) :-  answer(experience, no),
+matches(Language, experience) :-  
+    answer(experience, no),
     beginner_friendly(Language).
 
 % The language has the difficulty level the user prefers.
-matches(Language, preference) :- answer(preference, Level),
+matches(Language, preference) :- 
+    answer(preference, Level),
     difficulty(Language, Level).
 
 % If the user does not care about typing, every language matches...
