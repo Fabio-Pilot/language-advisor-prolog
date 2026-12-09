@@ -1,10 +1,6 @@
 % =====================================================================
 %  scoring.pl
 %  Compatibility SCORE of each language and the RANKING of all of them.
-%
-%  rules.pl answers a yes/no question: "does the language match ALL the
-%  answers?". Here we measure HOW MUCH it matches, so the advisor can
-%  always suggest the closest languages, even when none is perfect.
 % =====================================================================
 
 
